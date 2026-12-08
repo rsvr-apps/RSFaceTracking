@@ -221,7 +221,7 @@ crates/
 ├── rsf-osc/      OSC 1.0 encode / decode
 ├── rsf-core/     tracking model, source formats (one module per headset), VRChat output rules
 ├── rsf-vrchat/   OSCQuery / mDNS, avatar discovery
-├── rsf-openvr/   hand-rolled OpenVR bindings (shared with the RS family)
+├── rsf-openvr/   app-shaped OpenVR layer on the shared rsvr-openvr crate
 └── rsf-app/      the bridge thread, the desktop window, the dashboard tab
 ```
 

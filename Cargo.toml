@@ -38,6 +38,8 @@ rsf-osc = { path = "crates/rsf-osc" }
 rsf-core = { path = "crates/rsf-core" }
 rsf-vrchat = { path = "crates/rsf-vrchat" }
 rsf-openvr = { path = "crates/rsf-openvr" }
+# Shared OpenVR bindings (rsvr-apps), pinned to a reviewed commit.
+rsvr-openvr = { git = "https://github.com/rsvr-apps/rsvr-openvr", rev = "23f087578741c4ddec0b293901b493fbd9a38f09" }
 
 [profile.release]
 lto = "thin"
