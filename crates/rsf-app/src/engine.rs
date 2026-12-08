@@ -279,8 +279,15 @@ fn run(settings: Settings, status: Shared, stop: Arc<AtomicBool>) {
             st.face = live.1.is_some();
         }
 
-        // 100 Hz.
-        if let Some(rest) = Duration::from_millis(10).checked_sub(tick_start.elapsed()) {
+        // 100 Hz while tracking; 20 Hz while nothing sends (no headset
+        // or app yet: the sockets are only polled, and 100 wake-ups a
+        // second for nothing showed as idle CPU).
+        let period = if live == (None, None) {
+            Duration::from_millis(50)
+        } else {
+            Duration::from_millis(10)
+        };
+        if let Some(rest) = period.checked_sub(tick_start.elapsed()) {
             std::thread::sleep(rest);
         }
     }
