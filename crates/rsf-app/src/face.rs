@@ -189,38 +189,83 @@ pub fn draw(p: &egui::Painter, area: egui::Rect, t: &Tracking, live: bool) {
     let curve = r * (0.05 + 0.08 * mood);
     let mid_top = pos2(c.x + mx, my + curve - r * 0.02);
     let stroke = Stroke::new(r * 0.06, ink);
+    // Sticking the tongue out opens the mouth a little even when the
+    // lips close around it (the tracker reports that as MouthClosed).
+    let tongue = w(t, "TongueOut");
+    let open = if tongue > 0.05 {
+        open.max(0.45 + 0.10 * tongue)
+    } else {
+        open
+    };
     if open > 0.06 || funnel > 0.15 {
         // Open: a filled rounded mouth.
         let depth = r * (0.06 + 0.30 * open + 0.10 * funnel);
+        let bottom = pos2(c.x + mx, my + curve + depth);
         let mut pts = quad(cr, mid_top, cl, 14);
-        pts.extend(quad(cl, pos2(c.x + mx, my + curve + depth), cr, 14));
+        // Skip the shared corners: a repeated point broke the outline's
+        // joins (one corner blunt, the other a spike).
+        let lower = quad(cl, bottom, cr, 14);
+        pts.extend(&lower[1..lower.len() - 1]);
         p.add(egui::Shape::convex_polygon(
             pts,
             Color32::from_rgb(0x3A, 0x1C, 0x26),
             stroke,
         ));
-        // Tongue.
-        let tongue = w(t, "TongueOut");
         if tongue > 0.05 {
-            let tc = pos2(
-                c.x + mx + (w(t, "TongueLeft") - w(t, "TongueRight")) * r * 0.06,
-                my + curve + depth * 0.75,
-            );
-            let tr = vec2(r * 0.11, r * (0.05 + 0.07 * tongue));
-            let pts: Vec<Pos2> = (0..20)
-                .map(|k| {
-                    let a = k as f32 / 20.0 * std::f32::consts::TAU;
-                    tc + vec2(a.cos() * tr.x, a.sin() * tr.y)
-                })
-                .collect();
-            p.add(egui::Shape::convex_polygon(
-                pts,
-                Color32::from_rgb(0xD9, 0x6A, 0x80),
-                Stroke::NONE,
-            ));
+            draw_tongue(p, t, tongue, r, ink, (cl, bottom, cr), half);
         }
     } else {
         p.add(egui::Shape::line(quad(cr, mid_top, cl, 14), stroke));
+    }
+}
+
+/// A tongue sticking out over the lower lip (like the emoji): a rounded
+/// tab from inside the mouth down past the lip, with a centre groove.
+/// `lower` is the lower lip curve (left corner, control, right corner).
+fn draw_tongue(
+    p: &egui::Painter,
+    t: &Tracking,
+    out: f32,
+    r: f32,
+    ink: Color32,
+    lower: (Pos2, Pos2, Pos2),
+    half: f32,
+) {
+    let (a, ctrl, b) = lower;
+    // Lowest point of the lip curve (quadratic Bézier at t = ½).
+    let lip = pos2(
+        0.25 * a.x + 0.5 * ctrl.x + 0.25 * b.x,
+        0.25 * a.y + 0.5 * ctrl.y + 0.25 * b.y,
+    );
+    let side = w(t, "TongueLeft") - w(t, "TongueRight");
+    let x = lip.x + side * r * 0.08;
+    let hw = (r * 0.13).min(half * 0.75); // half width
+    let top = lip.y - r * 0.03; // starts just inside the lip
+    let reach = r * (0.04 + 0.16 * out + 0.06 * w(t, "TongueDown") - 0.05 * w(t, "TongueUp"));
+    let tip = lip.y + reach.max(r * 0.03);
+    let round_y = (tip - hw).max(top + r * 0.02); // where the round tip starts
+    let mut pts = vec![pos2(x + hw, top)];
+    for k in 0..=16 {
+        let ang = k as f32 / 16.0 * std::f32::consts::PI; // 0 → π, right → left
+        let ry = tip - round_y;
+        pts.push(pos2(x + ang.cos() * hw, round_y + ang.sin() * ry));
+    }
+    pts.push(pos2(x - hw, top));
+    p.add(egui::Shape::convex_polygon(
+        pts,
+        Color32::from_rgb(0xD9, 0x6A, 0x80),
+        Stroke::new(r * 0.035, ink),
+    ));
+    // Centre groove, a bit off the tip.
+    let groove_end = top + (tip - top) * 0.6;
+    if groove_end > top + r * 0.04 {
+        p.line_segment(
+            [
+                pos2(x, top + r * 0.03),
+                pos2(x + side * r * 0.01, groove_end),
+            ],
+            Stroke::new(r * 0.025, Color32::from_rgb(0xA8, 0x45, 0x5C)),
+        );
     }
 }
 

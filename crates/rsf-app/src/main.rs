@@ -328,6 +328,21 @@ fn screenshots(dir: &Path) -> Result<()> {
             st.tracking.shapes[i] = v;
         }
     }
+    // RSF_SHOT_FACE="TongueOut=0.9,JawOpen=0.8": render this face
+    // instead (checking the preview drawing without a headset).
+    if let Ok(face) = std::env::var("RSF_SHOT_FACE") {
+        st.tracking.shapes.fill(0.0);
+        for (name, v) in face.split(',').filter_map(|kv| kv.split_once('=')) {
+            if let (Some(i), Ok(v)) = (
+                rsf_core::tracking::SHAPE_NAMES
+                    .iter()
+                    .position(|n| *n == name.trim()),
+                v.trim().parse::<f32>(),
+            ) {
+                st.tracking.shapes[i] = v;
+            }
+        }
+    }
     let mut s = Settings::default();
     // About as a GitHub build: up to date, with a test build found and
     // downloading, installed in the background (Restart now), and a new
