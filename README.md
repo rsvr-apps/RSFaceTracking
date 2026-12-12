@@ -7,7 +7,13 @@
 
 Alternative to **VRCFaceTracking** · Free · Windows · SteamVR · MIT OR Apache-2.0
 
-**[Download](https://github.com/rsvr-apps/RSFaceTracking/releases)** · [Website](https://rsvr-apps.github.io/rsfacetracking/) · or install with [RSVR Setup](https://github.com/rsvr-apps/RSVR-Setup/releases)
+<p align="center">
+<a href="https://github.com/rsvr-apps/RSFaceTracking/releases/download/v0.1.0-beta.12/RSFaceTracking-v0.1.0-beta.12-windows-x64.zip"><img src="https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+&nbsp;
+<a href="https://github.com/rsvr-apps/RSFaceTracking/releases/download/v0.1.0-beta.12/RSFaceTracking-v0.1.0-beta.12-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux"></a>
+</p>
+
+[All downloads](https://github.com/rsvr-apps/RSFaceTracking/releases) · [Website](https://rsvr-apps.github.io/rsfacetracking/) · or install with [RSVR Setup](https://github.com/rsvr-apps/RSVR-Setup/releases)
 
 > Early beta. Tested on a Steam Frame; the other headsets are built from their published formats and should work. Reports welcome: [issues](https://github.com/rsvr-apps/RSFaceTracking/issues).
 
