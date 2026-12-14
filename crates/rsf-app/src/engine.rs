@@ -129,6 +129,7 @@ fn run(settings: Settings, status: Shared, stop: Arc<AtomicBool>) {
         beyond_on
     );
 
+    let mut babble_skipped = false;
     while !stop.load(Ordering::Relaxed) {
         let tick_start = Instant::now();
         let now = t0.elapsed().as_secs_f64();
@@ -159,9 +160,23 @@ fn run(settings: Settings, status: Shared, stop: Arc<AtomicBool>) {
 
         // ── Babble OSC (desktop Baballonia, or the Frame's OSC output).
         if let Some(s) = &babble_sock {
+            // Wearing the Frame: a Babble tracker sending over OSC sits on
+            // another headset (unless the user says otherwise).
+            let skip = link.session.is_some() && !settings.sources.babble_with_frame;
+            let mut skipped = false;
             while let Ok((n, _)) = s.recv_from(&mut buf) {
+                if skip {
+                    skipped = true;
+                    continue;
+                }
                 let msgs = rsf_osc::decode(&buf[..n]);
                 apply_babble(&mut bridge, Source::BabbleOsc, &msgs, now);
+            }
+            if skipped && !babble_skipped {
+                info!("Babble OSC: ignored while the Steam Frame is connected (Sources › Babble OSC)");
+            }
+            if skipped || !skip {
+                babble_skipped = skipped;
             }
         }
 

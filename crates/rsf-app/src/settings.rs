@@ -13,6 +13,10 @@ pub struct Sources {
     /// Plain Babble OSC (desktop Baballonia / the Frame's OSC output).
     pub babble_osc: bool,
     pub babble_port: u16,
+    /// Use Babble OSC while a Steam Frame is connected too. Off: a Babble
+    /// mouth tracker mounted on another headset (owner: on the Index)
+    /// keeps sending while you wear the Frame, and was used for your face.
+    pub babble_with_frame: bool,
     /// Bigscreen Beyond 2e (shared memory from Bigscreen's client).
     pub beyond: bool,
     /// Quest Pro through Virtual Desktop (shared memory).
@@ -63,6 +67,7 @@ impl Default for Sources {
             frame: true,
             babble_osc: true,
             babble_port: 8888,
+            babble_with_frame: false,
             beyond: true,
             virtual_desktop: true,
             alvr: true,

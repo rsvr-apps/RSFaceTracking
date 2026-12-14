@@ -604,6 +604,9 @@ fn sources_page(ui: &mut egui::Ui, s: &mut Settings, st: &Status) {
                 ui.add(egui::DragValue::new(&mut s.sources.babble_port).clamp_range(1024..=65535));
             });
             note(ui, "Desktop Baballonia, or the Frame's \"Babble OSC\" output.");
+            let r = ui.checkbox(&mut s.sources.babble_with_frame, "Also while a Steam Frame is connected");
+            track(ui, "Babble with Frame", r);
+            note(ui, "Off: a Babble tracker on another headset is ignored while you wear the Frame.");
             sending(ui, Source::BabbleOsc);
         });
         device_card(&mut c[1], Device::Beyond, icons::HEADSET, "Bigscreen Beyond 2e", |ui| {
