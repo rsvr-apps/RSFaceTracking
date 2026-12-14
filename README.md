@@ -5,7 +5,7 @@
 
 **Eye and face tracking for your VRChat avatar.**
 
-Alternative to **VRCFaceTracking** · Free · Windows · SteamVR · MIT OR Apache-2.0
+Free · Windows · SteamVR · MIT OR Apache-2.0
 
 <p align="center">
 <a href="https://github.com/rsvr-apps/RSFaceTracking/releases/download/v0.1.0-beta.12/RSFaceTracking-v0.1.0-beta.12-windows-x64.zip"><img src="https://img.shields.io/badge/Download-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
@@ -30,7 +30,7 @@ Alternative to **VRCFaceTracking** · Free · Windows · SteamVR · MIT OR Apach
 
 **Your avatar**
 
-- Avatars made for VRCFaceTracking work unchanged
+- Community face-tracking avatars work unchanged
 - Avatars with VRChat's own face tracking work too
 - Avatars with neither still get eye tracking
 - Pick which tracker drives your eyes and which your face, or leave it on automatic
@@ -46,8 +46,6 @@ Alternative to **VRCFaceTracking** · Free · Windows · SteamVR · MIT OR Apach
 - Starts and closes with SteamVR
 - No telemetry; updates itself
 
-> Coming from VRCFaceTracking? No modules to install. Just quit VRCFaceTracking first, as both use the same ports.
-
 ## Screenshots
 
 |   |   |
@@ -57,7 +55,7 @@ Alternative to **VRCFaceTracking** · Free · Windows · SteamVR · MIT OR Apach
 
 ## Why I made it
 
-VRCFaceTracking had a run of buggy releases, needs a separate module for each headset and sends crash reports to a third party. RSFaceTracking is one small app with every headset built in and no telemetry.
+I wanted one small app with every headset built in, nothing extra to install per headset, and no telemetry.
 
 <!-- /intro -->
 
